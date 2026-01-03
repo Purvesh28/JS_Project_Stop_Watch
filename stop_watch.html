@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Stopwatch</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: system-ui, sans-serif;
+        }
+
+        .stopwatch {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .time {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .start { background: #38a169; color: #fff; }
+        .pause { background: #dd6b20; color: #fff; }
+        .reset { background: #e53e3e; color: #fff; }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stopwatch">
+    <div class="time" id="display">00:00:00</div>
+
+    <button class="start" onclick="start()">Start</button>
+    <button class="pause" onclick="pause()">Pause</button>
+    <button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<script>
+    let startTime = 0;
+    let elapsedTime = 0;
+    let timerInterval = null;
+
+    function start() {
+        if (timerInterval) return; // prevent multiple intervals
+
+        startTime = Date.now() - elapsedTime;
+
+        timerInterval = setInterval(() => {
+            elapsedTime = Date.now() - startTime;
+            updateDisplay(elapsedTime);
+        }, 100);
+    }
+
+    function pause() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function reset() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        elapsedTime = 0;
+        updateDisplay(0);
+    }
+
+    function updateDisplay(ms) {
+        let totalSeconds = Math.floor(ms / 1000);
+        let hours = Math.floor(totalSeconds / 3600);
+        let minutes = Math.floor((totalSeconds % 3600) / 60);
+        let seconds = totalSeconds % 60;
+
+        document.getElementById("display").textContent =
+            `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    function pad(num) {
+        return num.toString().padStart(2, "0");
+    }
+</script>
+
+</body>
+</html>
