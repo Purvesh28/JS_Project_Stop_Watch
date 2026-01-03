@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>JavaScript Stopwatch</title>
+    <title>Stopwatch with Milliseconds</title>
 
     <style>
         body {
@@ -24,7 +24,7 @@
         }
 
         .time {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: bold;
             margin-bottom: 20px;
             letter-spacing: 2px;
@@ -51,7 +51,7 @@
 <body>
 
 <div class="stopwatch">
-    <div class="time" id="display">00:00:00</div>
+    <div class="time" id="display">00:00:00:00</div>
 
     <button class="start" onclick="start()">Start</button>
     <button class="pause" onclick="pause()">Pause</button>
@@ -64,14 +64,14 @@
     let timerInterval = null;
 
     function start() {
-        if (timerInterval) return; // prevent multiple intervals
+        if (timerInterval) return;
 
         startTime = Date.now() - elapsedTime;
 
         timerInterval = setInterval(() => {
             elapsedTime = Date.now() - startTime;
             updateDisplay(elapsedTime);
-        }, 100);
+        }, 10); // update every 10ms
     }
 
     function pause() {
@@ -87,13 +87,14 @@
     }
 
     function updateDisplay(ms) {
+        let milliseconds = Math.floor((ms % 1000) / 10); // 00–99
         let totalSeconds = Math.floor(ms / 1000);
-        let hours = Math.floor(totalSeconds / 3600);
-        let minutes = Math.floor((totalSeconds % 3600) / 60);
         let seconds = totalSeconds % 60;
+        let minutes = Math.floor((totalSeconds / 60) % 60);
+        let hours = Math.floor(totalSeconds / 3600);
 
         document.getElementById("display").textContent =
-            `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(milliseconds)}`;
     }
 
     function pad(num) {
